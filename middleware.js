@@ -136,6 +136,8 @@ export default async function middleware(request) {
       `<title>${esc(titleText)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*">/i,
       `<meta name="description" content="${esc(descText)}">`)
+    .replace(/<meta\s+name="robots"\s+content="[^"]*">/i,
+      '<meta name="robots" content="noindex, follow">')
     .replace(/<link\s+rel="canonical"\s+href="[^"]*">/i,
       `<link rel="canonical" href="${canon}">`)
     .replace(/<meta\s+property="og:title"\s+content="[^"]*">/i,
@@ -151,6 +153,8 @@ export default async function middleware(request) {
     status: 200,
     headers: {
       'content-type': 'text/html; charset=utf-8',
+      // Part pages are near-duplicates of /parts/ — keep them crawlable but out of the index
+      'x-robots-tag': 'noindex, follow',
       // Cache at CDN edge for 1 h; browser cache 10 min
       'cache-control': 'public, s-maxage=3600, max-age=600',
     },
