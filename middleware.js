@@ -91,7 +91,7 @@ export default async function middleware(request) {
   // Build SSR meta values
   const titleText = `${pn} – ${cat.de} kaufen | supAero.de`;
   const descText  = `${pn} ${cat.de} bei supAero bestellen. Hochwertige AN Fittings & Hydraulikkomponenten aus Deutschland. Anfrage & Lieferung innerhalb 24 h.`;
-  const canon     = `https://supaero.de/parts/${encodeURIComponent(pn)}`;
+  const canon     = `https://www.supaero.de/parts/${encodeURIComponent(pn)}`;
   const ogTitle   = `${pn} – ${cat.en} | supAero`;
 
   // JSON-LD: Product schema — required for Google Product rich results
@@ -111,7 +111,7 @@ export default async function middleware(request) {
       seller: {
         '@type': 'Organization',
         name: 'supAero – Superb Hydraulics',
-        url: 'https://supaero.de'
+        url: 'https://www.supaero.de'
       }
     }
   });

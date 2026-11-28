@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://supaero.de/sitemap.xml
+Sitemap: https://www.supaero.de/sitemap.xml
