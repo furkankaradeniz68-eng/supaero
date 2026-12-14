@@ -180,6 +180,10 @@
             <span data-i18n="cat_submit">Request Catalog</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </button>
+          <!-- Must stay after the visible text inputs: handleCatalogSubmit reads them by index -->
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
         </form>
 
         <div id="catalog-success" style="display:none;text-align:center;padding:3rem;background:rgba(27,79,155,.1);border:1px solid var(--border-blue);border-radius:var(--radius);">
@@ -195,6 +199,7 @@
 
 <script src="https://www.google.com/recaptcha/api.js?render=6Lc_4X4tAAAAAK4qy5Q9coSArTlazeQ8AnLGGmpm" async defer></script>
 <script>
+const formLoadedAt = Date.now();
 async function handleCatalogSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('catalog-form');
@@ -224,7 +229,8 @@ async function handleCatalogSubmit(e) {
     const res = await fetch('/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName, lastName, email, company, subject: 'catalog', message, recaptchaToken })
+      body: JSON.stringify({ firstName, lastName, email, company, subject: 'catalog', message, recaptchaToken,
+        website: form.elements.website.value, elapsedMs: Date.now() - formLoadedAt })
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Fehler');

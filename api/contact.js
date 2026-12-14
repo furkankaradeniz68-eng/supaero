@@ -31,6 +31,18 @@ export default async function handler(req, res) {
   const subject   = truncate(body.subject,   MAX_LENGTHS.subject);
   const message   = truncate(body.message,   MAX_LENGTHS.message);
   const recaptchaToken = truncate(body.recaptchaToken, 8192);
+  const honeypot  = truncate(body.website, 200);
+  const elapsedMs = Number(body.elapsedMs);
+
+  // Bot traps answer with a fake success so bots don't learn to adapt
+  if (honeypot) {
+    console.log('contact: dropped (honeypot)');
+    return res.status(200).json({ success: true });
+  }
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 3000) {
+    console.log('contact: dropped (too fast)', { elapsedMs: body.elapsedMs });
+    return res.status(200).json({ success: true });
+  }
 
   // Validate required fields
   if (!email || !message) {
@@ -42,6 +54,12 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Ungültige E-Mail-Adresse.' });
   }
 
+  const linkCount = (message.match(/https?:\/\/|www\./gi) || []).length;
+  if (linkCount > 1) {
+    console.log('contact: rejected (links)', { linkCount });
+    return res.status(400).json({ error: 'Bitte senden Sie Ihre Nachricht ohne Links. / Please send your message without links.' });
+  }
+
   // Verify reCAPTCHA v3 token
   if (process.env.RECAPTCHA_SECRET) {
     if (!recaptchaToken) {
@@ -51,10 +69,12 @@ export default async function handler(req, res) {
       const verify = await fetch('https://www.google.com/recaptcha/api/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: `secret=${process.env.RECAPTCHA_SECRET}&response=${recaptchaToken}`,
+        body: new URLSearchParams({ secret: process.env.RECAPTCHA_SECRET, response: recaptchaToken }).toString(),
       });
       const result = await verify.json();
-      if (!result.success || result.score < 0.5) {
+      console.log('contact: recaptcha', { success: result.success, score: result.score, action: result.action });
+      const actionOk = result.action === 'contact' || result.action === 'catalog';
+      if (!result.success || !actionOk || result.score < 0.5) {
         return res.status(400).json({ error: 'Spam-Schutz fehlgeschlagen. Bitte versuchen Sie es erneut.' });
       }
     } catch (err) {

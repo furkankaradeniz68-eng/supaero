@@ -169,6 +169,9 @@
       <div>
         <h3 style="font-size:1.375rem;font-weight:700;margin-bottom:2rem;" data-i18n="contact_form_title">Send Enquiry</h3>
         <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" data-i18n="form_fn">First Name</label>
@@ -230,6 +233,7 @@
 </section>
 
 <script>
+const formLoadedAt = Date.now();
 async function handleSubmit(e) {
   e.preventDefault();
   const form = document.getElementById('contact-form');
@@ -256,6 +260,8 @@ async function handleSubmit(e) {
     subject:   form.subject.value,
     message:   form.message.value,
     recaptchaToken,
+    website:   form.website.value,
+    elapsedMs: Date.now() - formLoadedAt,
   };
 
   try {
