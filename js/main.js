@@ -12,6 +12,8 @@
 let currentLang = localStorage.getItem('sa-lang') || 'en';
 
 function applyTranslations(lang) {
+  // Blog pages are generated per language and must keep their own <html lang>
+  if (document.documentElement.hasAttribute('data-static-lang')) return;
   // translations.js is lazy-loaded only for non-EN sessions.
   // If it hasn't arrived yet, load it now and re-call once it's ready.
   if (typeof TRANSLATIONS === 'undefined') {

@@ -5,8 +5,8 @@
       "series": "S-Series",
       "name_de": "Die neue S-Series",
       "name_en": "The New S-Series",
-      "desc_de": "Aus hochwertigem PTFE mit Edelstahlgeflecht gefertigt. Ideal für Motorsport und Aerospace. Verfügbar in S700FC, S701, S710, S740 und S750 — AN3 bis AN16.",
-      "desc_en": "Crafted from high-quality PTFE with stainless steel braid, the S-Series delivers optimal performance in motorsport and aerospace. Available in S700FC, S701, S710, S740 and S750 — AN3 to AN16.",
+      "desc_de": "PTFE-Schläuche, je nach Serie mit Aramid- oder Edelstahlgeflecht. Ideal für Motorsport und Aerospace. Verfügbar als S700, S700FC, S710, S740 und S750 — AN-04 bis AN-20.",
+      "desc_en": "PTFE hoses with aramid or stainless steel braid, depending on the series. Ideal for motorsport and aerospace. Available as S700, S700FC, S710, S740 and S750 — AN-04 to AN-20.",
       "tags": []
     },
     {
@@ -23,8 +23,8 @@
       "series": "S7 Series",
       "name_de": "S7 Series — AN-20 & AN-24",
       "name_en": "S7 Series — AN-20 & AN-24",
-      "desc_de": "S701 Glattbohrschlauch mit außen konvolutiertem Polypropylengeflecht. Kompatibel mit S7-Verschraubungen in AN-20 und AN-24 Größen.",
-      "desc_en": "S701 smooth bore hose with outside convoluted Polypropylene braid. Compatible with S7 series fittings in AN-20 and AN-24 sizes.",
+      "desc_de": "S701-Schlauch: innen glatt, außen gewellt, mit Polypropylengeflecht. Kompatibel mit S7-Verschraubungen in den Größen AN-20 und AN-24.",
+      "desc_en": "S701 hose: smooth bore, convoluted outside, with polypropylene braid. Compatible with S7 series fittings in AN-20 and AN-24 sizes.",
       "tags": []
     },
     {
@@ -93,9 +93,9 @@
     {
       "id": "cat-11",
       "series": "JIC Adaptors",
-      "name_de": "JIC Ungleich & Männlich zu Weiblich",
+      "name_de": "JIC ungleich & Außen- auf Innengewinde",
       "name_en": "JIC Unequal & Male to Female",
-      "desc_de": "Weiblich-zu-männlich Erweiterer mit O-Ring (AN951-Serie). Männlich-zu-männlich ungleich AN919. Vollständige Größenpalette für Hydrauliksystem-Routing.",
+      "desc_de": "Erweiterungen von Innen- auf Außengewinde mit O-Ring (AN951-Serie). Ungleiche Adapter Außen-/Außengewinde (AN919). Vollständige Größenpalette für die Leitungsführung in Hydrauliksystemen.",
       "desc_en": "Female-to-male expanders with O-ring (AN951 series). Male-to-male unequal AN919. Full size range for hydraulic system routing and adaptation.",
       "tags": []
     },
@@ -104,7 +104,7 @@
       "series": "Special Adaptors",
       "name_de": "Spezial-Adapter",
       "name_en": "Special Adaptors",
-      "desc_de": "Hochwertiges eloxiertes Aluminium. CPL-Serie (45°, 90°, 120°, 150°, 180° Weibliche Kuppler). Zuverlässige Leistung in anspruchsvollen Umgebungen.",
+      "desc_de": "Hochwertiges eloxiertes Aluminium. CPL-Serie (45°, 90°, 120°, 150°, 180° Kupplungen mit Innengewinde). Zuverlässige Leistung in anspruchsvollen Umgebungen.",
       "desc_en": "High-quality anodized aluminum. CPL series (45°, 90°, 120°, 150°, 180° female couplers). Reliable performance in demanding environments.",
       "tags": []
     },
@@ -113,7 +113,7 @@
       "series": "JIC / NPT",
       "name_de": "JIC zu NPT Adapter",
       "name_en": "JIC to NPT Adaptors",
-      "desc_de": "AN816 (0° männlich JIC zu NPT) und AN823 (45° männlich JIC zu NPT) Adapter. Vollständige Größenpalette für Verbindungen von Hydraulikverschraubungen zu NPT-Anschlüssen.",
+      "desc_de": "Adapter AN816 (0°) und AN823 (45°), JIC-Außengewinde auf NPT. Vollständige Größenpalette für den Anschluss von Hydraulikverschraubungen an NPT-Gewinde.",
       "desc_en": "AN816 (0° male JIC to NPT) and AN823 (45° male JIC to NPT) adaptors. Full size range for connecting hydraulic fittings to NPT ports.",
       "tags": []
     },
@@ -131,8 +131,8 @@
       "series": "Metric",
       "name_de": "Metrische & Metrische Spezial-Adapter",
       "name_en": "Metric & Metric Special Adaptors",
-      "desc_de": "306 Adapter — männlich-zu-männlich mit JIC/UNF auf einer Seite und Metrischem Gewinde auf der anderen. Eloxiertes Aluminium. JIC zu metrischen konkaven Gewinden von M10 bis M24.",
-      "desc_en": "306 adapters — male-to-male with JIC/UNF on one side and metric threads on the other. Anodized aluminum. JIC to metric concave threads from M10 to M24.",
+      "desc_de": "306-Adapter — Außen-/Außengewinde mit JIC/UNF auf der einen und metrischem Gewinde auf der anderen Seite. Eloxiertes Aluminium. Metrische Gewinde von M6 bis M24.",
+      "desc_en": "306 adapters — male-to-male with JIC/UNF on one side and metric threads on the other. Anodized aluminum. JIC to metric concave threads from M6 to M24.",
       "tags": []
     },
     {
@@ -149,7 +149,7 @@
       "series": "Brake System",
       "name_de": "Bremssystem Wiederverwendbar",
       "name_en": "Brake System Reusable",
-      "desc_de": "600 Serie PTFE-Liner mit Edelstahlgeflecht. Entwickelt für Brems- und Kupplungsanwendungen. Hoher Druck- und Temperaturwiderstand. DOT-zugelassen.",
+      "desc_de": "600 Serie PTFE-Liner mit Edelstahlgeflecht. Entwickelt für Brems- und Kupplungsanwendungen. Hohe Druck- und Temperaturbeständigkeit. DOT-zugelassen.",
       "desc_en": "600 Series PTFE liner with stainless steel braid. Designed for brake and clutch applications. High pressure and temperature resistance. DOT approved.",
       "tags": []
     },
@@ -158,7 +158,7 @@
       "series": "Series 236",
       "name_de": "236 Kraftstoffsystem",
       "name_en": "236 Fuel System",
-      "desc_de": "Wiederverwendbare Verschraubungen für Edelstahl- oder Nylongeflochtene Gummischläuche. Kompatibel mit 200 und 210 Serie. Für Flüssigkeit, Öl, Kühlmittel, Methanol und Wasser.",
+      "desc_de": "Wiederverwendbare Verschraubungen für edelstahl- oder nylongeflochtene Gummischläuche. Kompatibel mit 200 und 210 Serie. Für Flüssigkeit, Öl, Kühlmittel, Methanol und Wasser.",
       "desc_en": "Reusable fittings for stainless steel or nylon braided rubber hoses. Compatible hose: 200 and 210 series. For fluid, oil, coolant, methanol and water.",
       "tags": []
     },
@@ -176,8 +176,8 @@
       "series": "Accessories",
       "name_de": "Fire Sleeve",
       "name_en": "Fire Sleeve",
-      "desc_de": "S900 Glasfaserhülle. Behält 75% Zugfestigkeit bei 343°C. Beständig gegen Phosphatester-Hydraulikflüssigkeiten, Kerosin und Hydraulikflüssigkeit.",
-      "desc_en": "S900 fiberglass sleeve. Retains 75% tensile strength at 343°C. Resistant to phosphate ester hydraulic fluids, jet fuel and hydraulic fluid.",
+      "desc_de": "S900-Glasfaserhülle mit Silikonbeschichtung. Dauerschutz bei 260°C. Behält 75% Zugfestigkeit bei 343°C. Beständig gegen Phosphatester-Hydraulikflüssigkeiten, Kerosin und Hydraulikflüssigkeit.",
+      "desc_en": "S900 silicone-coated fiberglass sleeve. Continuous protection at 260°C. Retains 75% tensile strength at 343°C. Resistant to phosphate ester hydraulic fluids, jet fuel and hydraulic fluid.",
       "tags": []
     }
   ]

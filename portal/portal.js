@@ -68,7 +68,8 @@ async function portalLogout() {
 }
 
 function isAdmin(user) {
-  return user?.email === ADMIN_EMAIL || user?.user_metadata?.is_admin === true;
+  // Never trust user_metadata here: every signed-in user can change their own.
+  return user?.email === ADMIN_EMAIL;
 }
 
 // ─── Agreement ─────────────────────────────────────────────────
@@ -231,6 +232,38 @@ async function uploadProductFile(file, productId) {
   if (error) return { ok: false, error: error.message };
   const { data: urlData } = sb.storage.from('product-files').getPublicUrl(data.path);
   return { ok: true, url: urlData.publicUrl, name: file.name };
+}
+
+// ─── Storage: 3D models ────────────────────────────────────────
+async function uploadModelFile(file, productId) {
+  const sb = getSB();
+  if (!sb) return { ok: false, error: 'Keine Verbindung' };
+  const clean = s => String(s).replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `models/${clean(productId || 'misc')}/${Date.now()}_${clean(file.name)}`;
+  try {
+    const { data, error } = await sb.storage.from('product-files')
+      .upload(path, file, { contentType: 'model/gltf-binary', cacheControl: '31536000' });
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, url: sb.storage.from('product-files').getPublicUrl(data.path).data.publicUrl, name: file.name };
+  } catch (e) { return { ok: false, error: e.message }; }
+}
+
+async function adminSetModelUrl(id, url) {
+  const sb = getSB();
+  if (!sb) return { ok: false, error: 'Keine Verbindung' };
+  const { data, error } = await sb.from('products').update({ model_url: url }).eq('id', id).select('id');
+  if (error) return { ok: false, error: error.message };
+  return data?.length ? { ok: true } : { ok: false, error: 'Keine Berechtigung oder Produkt nicht gefunden' };
+}
+
+// Best effort: a leftover file must never block saving. External URLs are left alone.
+async function deleteProductFile(url) {
+  const marker = `${SUPABASE_URL}/storage/v1/object/public/product-files/`;
+  if (!url || !url.startsWith(marker)) return;
+  try {
+    const { error } = await getSB().storage.from('product-files').remove([decodeURIComponent(url.slice(marker.length))]);
+    if (error) console.warn('[portal] delete file:', error.message);
+  } catch (e) { console.warn('[portal] delete file:', e); }
 }
 
 // ─── Site Content ──────────────────────────────────────────────

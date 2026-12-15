@@ -27,14 +27,15 @@ function esc(str) {
 // Part-number prefix → product category (English label, German label)
 const CATEGORIES = [
   [/^S900/i,              'Fire Sleeve S900',          'Feuerschutzschlauch S900'],
-  [/^S70/i,               'PTFE Hydraulic Hose',       'PTFE Hydraulikschlauch'],
-  [/^S71/i,               'PTFE Hose S710',            'PTFE Schlauch S710'],
-  [/^S74/i,               'PTFE Hose S740',            'PTFE Schlauch S740'],
-  [/^S75/i,               'PTFE Hose S750',            'PTFE Schlauch S750'],
-  [/^S77/i,               'Crimp Collar S777',         'Crimpmuffe S777'],
+  // Hoses are S700-…/S701-…/S710-…; fittings are S7001-…, S7046-…, S7120-… — hence the (FC)?- / end anchor
+  [/^S70[01](-|FC|$)/i,   'PTFE Hydraulic Hose',       'PTFE Hydraulikschlauch'],
+  [/^S710(-|$)/i,               'PTFE Hose S710',            'PTFE Schlauch S710'],
+  [/^S740(-|$)/i,               'PTFE Hose S740',            'PTFE Schlauch S740'],
+  [/^S750(-|$)/i,               'PTFE Hose S750',            'PTFE Schlauch S750'],
+  [/^S777/i,              'Crimp Collar S777',         'Crimpmuffe S777'],
   [/^S4[0-9]/i,           'AN Fitting (Aluminium)',    'AN Fitting Aluminium'],
-  [/^S5[0-9]/i,           'AN Fitting (Steel)',        'AN Fitting Stahl'],
-  [/^S7[0-9]/i,           'AN Stainless Fitting',      'AN Edelstahl Fitting'],
+  [/^S5[0-9]/i,           'Pro:Spec Quick Release Fitting', 'Pro:Spec Schnellverbinder'],
+  [/^S7[0-9]/i,           'S7 Series AN Fitting (Aluminium)', 'S7-Serie AN Fitting Aluminium'],
   [/^AN8/i,               'Military-Spec AN Fitting',  'Military-Spec AN Fitting'],
   [/^AN9/i,               'Military-Spec AN Adaptor',  'Military-Spec AN Adaptor'],
   [/^CPL/i,               'AN Coupling',               'AN Kupplung'],
@@ -90,7 +91,7 @@ export default async function middleware(request) {
 
   // Build SSR meta values
   const titleText = `${pn} – ${cat.de} kaufen | supAero.de`;
-  const descText  = `${pn} ${cat.de} bei supAero bestellen. Hochwertige AN Fittings & Hydraulikkomponenten aus Deutschland. Anfrage & Lieferung innerhalb 24 h.`;
+  const descText  = `${pn} ${cat.de} bei supAero bestellen. Hochwertige AN Fittings & Hydraulikkomponenten aus Deutschland. Antwort auf Anfragen in der Regel innerhalb von 24 h.`;
   const canon     = `https://www.supaero.de/parts/${encodeURIComponent(pn)}`;
   const ogTitle   = `${pn} – ${cat.en} | supAero`;
 
@@ -101,7 +102,7 @@ export default async function middleware(request) {
     name: `${pn} – ${cat.en}`,
     mpn: pn,
     sku: pn,
-    description: `${pn} ${cat.de} – Military-Spec AN Fitting von supAero. Auf Anfrage verfügbar.`,
+    description: `${pn} ${cat.de} von supAero. Auf Anfrage verfügbar.`,
     brand: { '@type': 'Brand', name: 'supAero' },
     offers: {
       '@type': 'Offer',

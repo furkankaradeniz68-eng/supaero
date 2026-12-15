@@ -46,7 +46,7 @@ collections:
           - label: "Jahre Erfahrung"
             name: "years_exp"
             widget: "string"
-            default: "15+"
+            default: "5+"
           - label: "Anzahl Produkte"
             name: "product_count"
             widget: "string"

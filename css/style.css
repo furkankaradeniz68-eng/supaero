@@ -1540,6 +1540,18 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 .reveal-delay-4 { transition-delay: 0.4s !important; }
 
 /* ── Responsive ─────────────────────────────── */
+/* Between the mobile menu and full width the links need a tighter layout */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .nav-inner { gap: 0.75rem; }
+  .nav-links { margin-left: 0; gap: 0; }
+  .nav-links a { padding: 0.4rem 0.5rem; font-size: 0.8125rem; white-space: nowrap; }
+  .nav-right { gap: 0.25rem; }
+  .nav-right .btn { padding: 0.6rem 1rem; font-size: 0.8125rem; white-space: nowrap; }
+  .nav-right .btn-nav-login { padding: 0.4rem 0.5rem; white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  #nav-quote-btn { display: none; }
+}
 @media (max-width: 1100px) {
   .hero-callout-3 { display: none; }
   .featured-angles { right: -2rem; }
@@ -2213,13 +2225,13 @@ body.sa-no-scroll {
   margin-bottom: 0.3rem;
 }
 .sa-cookie-text p {
-  color: var(--gray-2);
+  color: rgba(255,255,255,0.82);
   font-size: 0.8125rem;
   line-height: 1.5;
   margin: 0;
 }
 .sa-cookie-text a {
-  color: var(--blue-bright);
+  color: #8FB8FF;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -2243,8 +2255,8 @@ body.sa-no-scroll {
 .sa-btn-primary:hover { background: var(--blue-bright); }
 .sa-btn-secondary {
   background: transparent;
-  color: var(--gray-2);
-  border: 1px solid var(--border);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.6);
   border-radius: 8px;
   padding: 0.6rem 1.1rem;
   font-size: 0.8125rem;
@@ -2253,7 +2265,7 @@ body.sa-no-scroll {
   white-space: nowrap;
   transition: color 0.2s, border-color 0.2s;
 }
-.sa-btn-secondary:hover { color: var(--white); border-color: var(--gray-3); }
+.sa-btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
 
 @media (max-width: 600px) {
   .sa-cookie-inner {

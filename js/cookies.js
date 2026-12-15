@@ -46,7 +46,7 @@
       <div class="sa-cookie-inner">
         <div class="sa-cookie-text">
           <strong>Cookies &amp; Datenschutz</strong>
-          <p>Wir verwenden essentielle Cookies für den Betrieb der Seite und — mit Ihrer Zustimmung — Google Analytics zur Analyse des Datenverkehrs. Keine Weitergabe an Dritte.
+          <p>Wir verwenden essentielle Cookies für den Betrieb der Seite und — mit Ihrer Zustimmung — Google Analytics zur Analyse des Datenverkehrs. Dabei werden Daten an Google übermittelt.
           <a href="/pages/privacy.html">Datenschutzerklärung</a></p>
         </div>
         <div class="sa-cookie-actions">
