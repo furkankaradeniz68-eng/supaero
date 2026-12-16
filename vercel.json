@@ -5,6 +5,7 @@
     { "source": "/parts/:path+", "destination": "/parts/index.html" }
   ],
   "redirects": [
+    { "source": "/downloads/supaero-katalog.pdf", "destination": "/kat_download", "permanent": true },
     { "source": "/:lang(en|tr|ko|es|ru|fr|pt|zh-CN|zh|it|uk|startseite)/:path*", "destination": "/", "permanent": true },
     { "source": "/:lang(en|tr|ko|es|ru|fr|pt|zh-CN|zh|it|uk|startseite)", "destination": "/", "permanent": true },
     { "source": "/wp-json/:path*", "destination": "/", "permanent": true },

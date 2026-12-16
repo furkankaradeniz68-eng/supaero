@@ -52,6 +52,7 @@ const CATEGORIES = [
   [/^(832|837|BN|445|513[0-9]|815|833|834)/i, 'Brake Component', 'Bremsanlage Bauteil'],
   [/^(600-|924)/i,        'Brake Fitting',             'Bremsleitung Fitting'],
   [/^811/i,               '811 Series Fitting',        '811 Fitting'],
+  [/^812/i,               '812 Series Fitting',        '812 Fitting'],
   [/^910/i,               '910 Series Fitting',        '910 Fitting'],
   [/^W991/i,              'Hose Clamp W991',           'Schlauchschelle W991'],
 ];
