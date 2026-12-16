@@ -72,10 +72,23 @@ sicherheitskritischen Themen auf Herstellerangaben und geltende Vorschriften ver
 
 ## Bilder
 
-Nur Bilder verwenden, die schon im Projekt liegen. Keine Bilder aus dem Internet laden (Urheberrecht).
+Keine Bilder aus dem Internet laden (Urheberrecht). Erlaubt sind Bilder aus dem Projekt und das selbst erzeugte Titelbild.
 
-- Titelbild (`image`, nur .webp/.jpg/.png): aus `Kategorie Bilder/` oder `Website-Category/`. Bild vorher ansehen, nicht
-  dasselbe wie bei den letzten 4 Artikeln. Der Alt-Text beschreibt, was wirklich zu sehen ist.
+- **Titelbild (`image`): für jeden Artikel neu erzeugen**, passend zum Thema des Artikels:
+  1. `pip install pillow`, dann `python3 scripts/blog-titelbild.py --check` (prüft Schlüssel und Guthaben).
+  2. 1 bis 4 passende eigene Produktbilder aus `Produktbilder/web/` ansehen und als Vorlage nehmen, damit die Teile stimmen.
+  3. `python3 scripts/blog-titelbild.py --name <kurzname> --prompt "<Motiv auf Englisch>" --ref Produktbilder/web/<bild>.webp`
+     Im Prompt Motiv, Umgebung, Licht und Perspektive beschreiben. Format und das Verbot von Schrift, Logos und Personen
+     ergänzt das Skript. Der Befehl dauert einige Minuten. Bricht er beim Warten ab, mit `--task-id <id>` abholen statt
+     neu zu erzeugen. In `meta.json` steht dann `/img/blog/<kurzname>.webp`.
+  4. Bild ansehen. Es muss zum Artikel passen und technisch stimmen: Gewinde und Dichtkegel sauber, Schläuche ohne Knick,
+     richtiges Geflecht, keine Schrift, keine Logos, keine Personen, keine erfundenen Fantasieteile. Anderes Motiv als bei
+     den letzten 4 Artikeln. Passt es nicht, genau **einmal** mit verbessertem Prompt neu erzeugen (jedes Bild kostet
+     Guthaben), also höchstens 2 Bilder pro Artikel. Nicht verwendete Bilder löschen.
+  5. Klappt es nicht (Schlüssel fehlt, Guthaben leer, Dienst nicht erreichbar, beide Bilder unbrauchbar): ein Bild aus
+     `Kategorie Bilder/` oder `Website-Category/` nehmen, trotzdem veröffentlichen und den Grund im Abschlussbericht nennen.
+- Der Schlüssel `KIE_API_KEY` wird nie ausgegeben, nie in Dateien geschrieben und nie committet. Das Repository ist öffentlich.
+- Der Alt-Text beschreibt, was wirklich zu sehen ist. Ein erzeugtes Bild nie als Foto eines echten Kundenprojekts ausgeben.
 - Keine Bilder mit lesbaren Namen oder Logos fremder Teams, Sponsoren oder Marken, auch nicht auf Kleidung, Fahrzeugen
   oder im Hintergrund. Das wirkt, als wären es Kunden von supAero. Nicht verwenden: `Kategorie 09`. Im Zweifel ein
   anderes Bild nehmen.
