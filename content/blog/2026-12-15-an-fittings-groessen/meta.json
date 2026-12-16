@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "topic": "an-adapter",
-  "image": "/Kategorie Bilder/georg-eiermann-WNy9FkpNbVQ-unsplash.webp",
+  "image": "/img/blog/an-adapter-groessen.webp",
   "sources": [
     { "title": "Tameson: JIC Fittings and the SAE J514 Standard", "url": "https://tameson.com/pages/jic-fittings", "accessed": "2026-12-15" },
     { "title": "Tameson: JIC vs AN Fitting Differences", "url": "https://tameson.com/pages/jic-vs-an-fittings", "accessed": "2026-12-15" },
@@ -13,7 +13,7 @@
     "slug": "an-fittings-groessen-adapter",
     "title": "AN-Fittings: Größen, Gewinde und der richtige Adapter",
     "description": "Was bedeutet AN-6? Dash-Größen, Gewindetabelle, Unterschied zwischen AN und JIC und welcher Adapter zu NPT, BSP oder metrisch passt – mit Quellen.",
-    "imageAlt": "Motor eines historischen Rennwagens mit freiliegenden Kraftstoff- und Ölleitungen",
+    "imageAlt": "Vier blau eloxierte AN-Adapter auf einer Werkbank: gerade, 90-Grad-Winkel, T-Stück und Reduzierung",
     "keywords": ["AN-Fittings", "AN Adapter", "Dash Größe", "AN-6 Gewinde", "JIC 37 Grad", "JIC NPT Adapter", "AN Verschraubung", "BSP Adapter", "metrischer Adapter", "AN816", "Motorsport Leitungen", "Fluid Transfer System"],
     "faq": [
       { "q": "Welches Gewinde hat AN-6?", "a": "AN-6 hat ein UNF-Gewinde 9/16-18 und gehört zu einem Rohr mit 3/8 Zoll (9,53 mm) Außendurchmesser." },
@@ -25,7 +25,7 @@
     "slug": "an-fitting-sizes-adapters",
     "title": "AN Fittings: Sizes, Threads and Choosing the Adapter",
     "description": "What does AN-6 mean? Dash sizes, thread chart, the difference between AN and JIC, and which adapter fits NPT, BSP or metric ports – with sources.",
-    "imageAlt": "Engine of a historic racing car with exposed fuel and oil lines",
+    "imageAlt": "Four blue anodized AN adapters on a workbench: straight, 90 degree elbow, T-piece and reducer",
     "keywords": ["AN fittings", "AN adapter", "dash size", "AN-6 thread", "JIC 37 degree flare", "JIC to NPT adapter", "AN fitting size chart", "BSP adapter", "metric adapter", "AN816", "motorsport plumbing", "fluid transfer system"],
     "faq": [
       { "q": "What thread does AN-6 have?", "a": "AN-6 uses a 9/16-18 UNF thread and matches a tube with an outside diameter of 3/8 inch (9.53 mm)." },
