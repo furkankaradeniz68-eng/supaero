@@ -48,7 +48,7 @@ Quelle ist der Katalog V5, zitierbar als `https://www.supaero.de/downloads/supae
 
 - Edelstahlgeflecht: −73 °C bis +260 °C. Aramidgeflecht: −40 °C bis +180 °C.
 - 600-03 (Bremsschlauch): 350 bar maximaler Arbeitsdruck, 1200 bar **Berstdruck**. Diese Werte nie auf andere Schläuche übertragen.
-- 910/811: maximal 88 bar. 536 (Push-Fit, Niederdruck): 8 bis 17 bar Arbeitsdruck.
+- 910: Aramidgeflecht. 811: Edelstahlgeflecht. Beide innen glatt, außen gewellt, maximal 88 bar. 536 (Push-Fit, Niederdruck): 8 bis 17 bar Arbeitsdruck.
 - S-Series-Fittings: AN-04 bis AN-20.
 - 306-Adapter: JIC/UNF auf metrisch M6 bis M24, eloxiertes Aluminium.
 - AN816 (gerade), AN823 (45°), AN822 (90°): JIC auf NPT. AN919: JIC-Außengewinde in zwei verschiedenen Größen.
@@ -76,6 +76,7 @@ Nur Bilder verwenden, die schon im Projekt liegen. Keine Bilder aus dem Internet
 
 - Titelbild (`image`, nur .webp/.jpg/.png): aus `Kategorie Bilder/` oder `Website-Category/`. Bild vorher ansehen, nicht
   dasselbe wie bei den letzten 4 Artikeln. Der Alt-Text beschreibt, was wirklich zu sehen ist.
-- Im Text: mindestens ein Produktbild aus `Produktbilder/web/`, passend zum Absatz. Vorher ansehen.
+- Im Text: mindestens ein Produktbild aus `Produktbilder/web/`, passend zum Absatz. Vorher ansehen. Nur Produkte zeigen, die
+  im aktuellen Katalog stehen (z. B. nicht S200).
 - Eigene Schemazeichnungen sind erlaubt: als SVG in `img/blog/`, Farben `#1B4F9B`, `#3B7FE8`, `#0F172A`, ohne Skripte
   und ohne externe Inhalte.
