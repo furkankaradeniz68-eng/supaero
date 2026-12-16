@@ -27,6 +27,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/blog.css">
+  <script>
+    // Keep the language the visitor chose on the site; without a choice, this page's language applies from here on
+    (function(){try{
+      var l = localStorage.getItem('sa-lang');
+      if (!l) localStorage.setItem('sa-lang', 'en');
+      else if ((l === 'de') !== false) location.replace('/blog/an-fittings-groessen-adapter' + location.search + location.hash);
+    }catch(e){}})();
+  </script>
   <script src="/js/main.js" defer></script>
   <script src="/js/cookies.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AN Fittings: Sizes, Threads and Choosing the Adapter","description":"What does AN-6 mean? Dash sizes, thread chart, the difference between AN and JIC, and which adapter fits NPT, BSP or metric ports – with sources.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","keywords":"AN fittings, AN adapter, dash size, AN-6 thread, JIC 37 degree flare, JIC to NPT adapter, AN fitting size chart, BSP adapter, metric adapter, AN816, motorsport plumbing, fluid transfer system","image":"https://www.supaero.de/Kategorie%20Bilder/georg-eiermann-WNy9FkpNbVQ-unsplash.webp","mainEntityOfPage":"https://www.supaero.de/blog/en/an-fitting-sizes-adapters","author":{"@type":"Organization","name":"supAero","url":"https://www.supaero.de"},"publisher":{"@type":"Organization","name":"supAero","url":"https://www.supaero.de","logo":{"@type":"ImageObject","url":"https://www.supaero.de/Logos/supAero-WortLogo-B.png"}},"citation":["https://tameson.com/pages/jic-fittings","https://tameson.com/pages/jic-vs-an-fittings","https://us.misumi-ec.com/blog/what-are-an-fittings-and-adapters/","https://en.wikipedia.org/wiki/AN_thread","https://www.supaero.de/downloads/supaero-katalog-ms-v5.pdf"]}</script>
@@ -39,17 +47,29 @@
     <div class="nav-inner">
       <a href="/" class="nav-logo"><img src="/Logos/supAero-WortLogo-B.webp" alt="supAero" onerror="this.outerHTML='<span style=\'color:#1B4F9B;font-size:1.4rem;font-weight:900\'>sup<span style=\'color:#3B7FE8\'>A</span>ero</span>'"></a>
       <ul class="nav-links">
-        <li><a href="/pages/products">Products</a></li>
-        <li><a href="/pages/industries">Industries</a></li>
-        <li><a href="/pages/about">About</a></li>
-        <li><a href="/pages/service">Service</a></li>
-        <li><a href="/pages/catalog">Catalog</a></li>
+        <li><a href="/pages/products" data-i18n="nav_products">Products</a></li>
+        <li><a href="/pages/industries" data-i18n="nav_industries">Industries</a></li>
+        <li><a href="/pages/about" data-i18n="nav_about">About</a></li>
+        <li><a href="/pages/service" data-i18n="nav_service">Service</a></li>
+        <li><a href="/pages/catalog" data-i18n="nav_catalog">Catalog</a></li>
         <li><a class="active" href="/blog/en">Blog</a></li>
-        <li><a href="/pages/contact">Contact</a></li>
+        <li><a href="/pages/contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <a class="blog-lang" href="/blog/an-fittings-groessen-adapter" hreflang="de" lang="de">Deutsch</a>
-        <a href="/portal/login.html" class="btn-nav-login" id="nav-login-btn">Login</a><a href="/pages/contact" class="btn btn-primary" id="nav-quote-btn">Request Quote</a><a href="/portal/welcome.html" class="btn btn-primary" id="nav-portal-btn" style="display:none">Portal →</a><button onclick="saSignOut()" class="btn-nav-login" id="nav-signout-btn" style="display:none">Sign Out</button>
+        <div class="lang-switcher">
+          <button class="lang-btn"><img src="/img/flags/gb.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""><span class="lang-label">EN</span><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div class="lang-dropdown">
+            <div class="lang-option active" data-lang="en"><img src="/img/flags/gb.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> English</div>
+            <div class="lang-option" data-lang="de"><img src="/img/flags/de.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> Deutsch</div>
+            <div class="lang-option" data-lang="tr"><img src="/img/flags/tr.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> Türkçe</div>
+            <div class="lang-option" data-lang="ar"><img src="/img/flags/sa.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> العربية</div>
+            <div class="lang-option" data-lang="es"><img src="/img/flags/es.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> Español</div>
+            <div class="lang-option" data-lang="it"><img src="/img/flags/it.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> Italiano</div>
+            <div class="lang-option" data-lang="pt"><img src="/img/flags/pt.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> Português</div>
+            <div class="lang-option" data-lang="zh"><img src="/img/flags/cn.png" width="16" style="border-radius:2px;vertical-align:middle;margin-right:4px;" alt=""> 中文</div>
+          </div>
+        </div>
+        <a href="/portal/login.html" class="btn-nav-login" id="nav-login-btn" data-i18n="nav_login">Login</a><a href="/pages/contact" class="btn btn-primary" id="nav-quote-btn" data-i18n="nav_quote">Request Quote</a><a href="/portal/welcome.html" class="btn btn-primary" id="nav-portal-btn" style="display:none" data-i18n="nav_portal_cta">Portal →</a><button onclick="saSignOut()" class="btn-nav-login" id="nav-signout-btn" style="display:none" data-i18n="nav_signout">Sign Out</button>
       </div>
       <!-- Mobile Toggle -->
       <button class="nav-toggle" aria-label="Menu">
@@ -157,11 +177,11 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand"><img src="/Logos/supAero-WortLogo-B.webp" alt="supAero" style="height:38px;"></div>
-      <div><div class="footer-col-title">Pages</div><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="/pages/products">Products</a></li><li><a href="/pages/catalog">Catalog</a></li><li><a href="/blog/en">Blog</a></li><li><a href="/pages/service">Service</a></li><li><a href="/pages/contact">Contact</a></li></ul></div>
-      <div><div class="footer-col-title">Links</div><ul class="footer-links"><li><a href="/pages/imprint">Imprint</a></li><li><a href="/pages/privacy">Privacy Policy</a></li><li><a href="/parts/">Parts Index</a></li></ul></div>
-      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="mailto:info@supaero.de" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 4.5L7 8L13 4.5" stroke="currentColor" stroke-width="1.2"/></svg>info @ supaero.de</a></li><li><a href="tel:+4963219374179" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 2H6L7 5L5.5 5.5C6.4 7.3 7.7 8.6 9.5 9.5L10 8L13 9V11C13 11 11 13 8 11C5 9 2 6 2 3L4 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>+49 6321-9374179</a></li></ul></div>
+      <div><div class="footer-col-title" data-i18n="footer_col_pages">Pages</div><ul class="footer-links"><li><a href="/" data-i18n="footer_home">Home</a></li><li><a href="/pages/products" data-i18n="nav_products">Products</a></li><li><a href="/pages/catalog" data-i18n="nav_catalog">Catalog</a></li><li><a href="/blog/en">Blog</a></li><li><a href="/pages/service" data-i18n="nav_service">Service</a></li><li><a href="/pages/contact" data-i18n="nav_contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title" data-i18n="footer_col_links">Links</div><ul class="footer-links"><li><a href="/pages/imprint" data-i18n="footer_imprint">Imprint</a></li><li><a href="/pages/privacy" data-i18n="footer_privacy">Privacy Policy</a></li><li><a href="/parts/">Parts Index</a></li></ul></div>
+      <div><div class="footer-col-title" data-i18n="footer_col_contact">Contact</div><ul class="footer-links"><li><a href="mailto:info@supaero.de" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M1 4.5L7 8L13 4.5" stroke="currentColor" stroke-width="1.2"/></svg>info @ supaero.de</a></li><li><a href="tel:+4963219374179" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M4 2H6L7 5L5.5 5.5C6.4 7.3 7.7 8.6 9.5 9.5L10 8L13 9V11C13 11 11 13 8 11C5 9 2 6 2 3L4 2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>+49 6321-9374179</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><div class="footer-copy-wrap"><span class="footer-copy">Copyright © 2025 supAero GmbH | All rights reserved</span><span class="made-by">Made by <a href="https://portfolio-fk-nine.vercel.app/" target="_blank" rel="noopener">Furkan.<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></span></div><button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="scroll-top-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M8 4L4 8M8 4L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="footer-bottom"><div class="footer-copy-wrap"><span class="footer-copy" data-i18n="footer_copy">Copyright © 2025 supAero GmbH | All rights reserved</span><span class="made-by">Made by <a href="https://portfolio-fk-nine.vercel.app/" target="_blank" rel="noopener">Furkan.<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></a></span></div><button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="scroll-top-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 12V4M8 4L4 8M8 4L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
   </div>
 </footer>
 </body>

@@ -4,8 +4,6 @@
 .blog-index-head { max-width: 720px; margin-bottom: 3rem; }
 .blog-index-head p { color: var(--gray-2); font-size: 1.125rem; }
 .blog-meta { color: var(--gray-2); font-size: .875rem; }
-.blog-lang { font-size: .875rem; font-weight: 600; color: var(--gray-1); padding: .5rem .75rem; border-radius: 8px; white-space: nowrap; }
-.blog-lang:hover { background: var(--bg-2); color: var(--blue); }
 
 .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.75rem; }
 .blog-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); transition: border-color .2s, box-shadow .2s; }

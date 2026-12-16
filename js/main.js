@@ -11,18 +11,33 @@
 // ── i18n ──────────────────────────────────────
 let currentLang = localStorage.getItem('sa-lang') || 'en';
 
+// The blog exists in German (/blog) and English (/blog/en). Every other language gets the English articles.
+const blogLang = lang => lang === 'de' ? 'de' : 'en';
+// Blog pages are generated per language: only their menu and footer are translated here.
+const isBlogPage = document.documentElement.hasAttribute('data-static-lang');
+
 function applyTranslations(lang) {
-  // Blog pages are generated per language and must keep their own <html lang>
-  if (document.documentElement.hasAttribute('data-static-lang')) return;
+  if (isBlogPage) {
+    if (blogLang(lang) !== document.documentElement.lang) {
+      // Article language changes: open the other version of the same page
+      localStorage.setItem('sa-lang', lang);
+      const other = document.querySelector('link[rel="alternate"][hreflang="' + blogLang(lang) + '"]');
+      if (other) window.location.replace(new URL(other.href).pathname + window.location.hash);
+      return;
+    }
+  } else {
+    document.querySelectorAll('a[href="/blog"], a[href="/blog/en"]').forEach(a => {
+      a.setAttribute('href', blogLang(lang) === 'de' ? '/blog' : '/blog/en');
+    });
+  }
   // translations.js is lazy-loaded only for non-EN sessions.
   // If it hasn't arrived yet, load it now and re-call once it's ready.
   if (typeof TRANSLATIONS === 'undefined') {
-    if (lang === 'en') return; // English needs no translations file
-    var base = window.location.pathname.indexOf('/pages/') !== -1 ? '../' : '';
-    var s = document.createElement('script');
-    s.src = base + 'i18n/translations.js';
-    s.onload = function () { applyTranslations(lang); };
-    document.head.appendChild(s);
+    if (lang === (isBlogPage ? document.documentElement.lang : 'en')) return; // page is already in this language
+    // Reuse the tag if the page is already loading the file
+    var s = document.querySelector('script[src$="i18n/translations.js"]') || document.createElement('script');
+    s.addEventListener('load', function () { applyTranslations(lang); }, { once: true });
+    if (!s.src) { s.src = '/i18n/translations.js'; document.head.appendChild(s); }
     return;
   }
   const t = TRANSLATIONS[lang];
@@ -57,7 +72,8 @@ function applyTranslations(lang) {
   }
 
   // Update HTML lang attribute
-  document.documentElement.lang = lang;
+  if (isBlogPage) document.querySelectorAll('#nav, #footer').forEach(el => { el.lang = lang; });
+  else document.documentElement.lang = lang;
 
   // Expose current translations for inline scripts
   window.__SA_TRANSLATIONS = t;
