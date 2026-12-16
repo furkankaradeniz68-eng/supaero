@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
   "topic": "fluid-transfer",
-  "image": "/Kategorie Bilder/Kategorie 09.webp",
+  "image": "/img/blog/ptfe-schlaeuche-edelstahlgeflecht.webp",
   "sources": [
     { "title": "Tectul: PTFE hose with stainless steel braid data sheet", "url": "https://tectul.com/en/conduccion-de-fluidos/mangueras/ficha-tecnica-manguera-de-teflon", "accessed": "2026-12-16" },
     { "title": "Rubber and Accessories: PTFE Lined Stainless Steel Braided Hose", "url": "https://rubberandaccessories.com/products/ptfe-lined-stainless-steel-braided-hose/", "accessed": "2026-12-16" },
@@ -12,7 +12,7 @@
     "slug": "ptfe-schlauch-biegeradius-druck",
     "title": "PTFE-Schlauch: Aufbau, Biegeradius und Arbeitsdruck",
     "description": "Wie ist ein PTFE-Schlauch aufgebaut, warum sinkt der Arbeitsdruck mit der Größe und was bedeutet der Mindestbiegeradius? Mit Zahlen aus Datenblättern.",
-    "imageAlt": "Blick in den offenen Heckbereich eines Rennwagens mit Kühlern, Leitungen und Anschlüssen",
+    "imageAlt": "Schläuche mit Edelstahlgeflecht und blau eloxierten Anschlüssen in einem Motorraum",
     "keywords": ["PTFE-Schlauch", "Biegeradius", "Mindestbiegeradius", "Edelstahlgeflecht", "Arbeitsdruck", "Berstdruck", "Smooth Bore", "Fluid Transfer System", "SAE 100R14", "PTFE Kraftstoffleitung", "Schlauch knicken"],
     "faq": [
       { "q": "Was ist der Mindestbiegeradius eines PTFE-Schlauchs?", "a": "Das ist der kleinste Radius, mit dem sich ein Schlauch dauerhaft biegen lässt, ohne Schaden zu nehmen. Er steigt mit der Größe und steht im Datenblatt des jeweiligen Schlauchs. Ein glatter Schlauch braucht meist einen größeren Radius als ein außen gewellter." },
@@ -24,7 +24,7 @@
     "slug": "ptfe-hose-bend-radius-pressure",
     "title": "PTFE Hose: Construction, Bend Radius and Working Pressure",
     "description": "How is a PTFE hose built, why does working pressure drop with size, and what does the minimum bend radius mean? Figures taken from data sheets.",
-    "imageAlt": "View into the open rear of a racing car with radiators, lines and connectors",
+    "imageAlt": "Stainless steel braided hoses with blue anodized hose ends in an engine bay",
     "keywords": ["PTFE hose", "bend radius", "minimum bend radius", "stainless steel braid", "working pressure", "burst pressure", "smooth bore hose", "fluid transfer system", "SAE 100R14", "PTFE fuel line", "hose kinking"],
     "faq": [
       { "q": "What is the minimum bend radius of a PTFE hose?", "a": "It is the smallest radius to which a hose may be bent without damage. It grows with hose size and is listed in the data sheet of each hose. A smooth hose usually needs a larger radius than one with a convoluted outside." },

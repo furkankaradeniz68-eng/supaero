@@ -76,6 +76,9 @@ Nur Bilder verwenden, die schon im Projekt liegen. Keine Bilder aus dem Internet
 
 - Titelbild (`image`, nur .webp/.jpg/.png): aus `Kategorie Bilder/` oder `Website-Category/`. Bild vorher ansehen, nicht
   dasselbe wie bei den letzten 4 Artikeln. Der Alt-Text beschreibt, was wirklich zu sehen ist.
+- Keine Bilder mit lesbaren Namen oder Logos fremder Teams, Sponsoren oder Marken, auch nicht auf Kleidung, Fahrzeugen
+  oder im Hintergrund. Das wirkt, als wären es Kunden von supAero. Nicht verwenden: `Kategorie 09`. Im Zweifel ein
+  anderes Bild nehmen.
 - Im Text: mindestens ein Produktbild aus `Produktbilder/web/`, passend zum Absatz. Vorher ansehen. Nur Produkte zeigen, die
   im aktuellen Katalog stehen (z. B. nicht S200).
 - Eigene Schemazeichnungen sind erlaubt: als SVG in `img/blog/`, Farben `#1B4F9B`, `#3B7FE8`, `#0F172A`, ohne Skripte
