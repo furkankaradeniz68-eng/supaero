@@ -286,6 +286,14 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
   background: rgba(27,79,155,0.08);
 }
 
+/* The "Contact" button leads to the form; the menu entry only stands in where that button
+   is hidden: on phones and for signed-in customers (portal button instead) */
+.nav-links .nav-contact { display: none; }
+#nav:has(#nav-quote-btn[style*="none"]) .nav-contact { display: list-item; }
+@media (max-width: 600px) {
+  .nav-links .nav-contact { display: list-item; }
+}
+
 .btn-nav-login {
   display: inline-block;
   font-size: 0.875rem;
@@ -1549,9 +1557,6 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
   .nav-right .btn { padding: 0.6rem 1rem; font-size: 0.8125rem; white-space: nowrap; }
   .nav-right .btn-nav-login { padding: 0.4rem 0.5rem; white-space: nowrap; }
 }
-@media (min-width: 901px) and (max-width: 1020px) {
-  #nav-quote-btn { display: none; }
-}
 @media (max-width: 1100px) {
   .hero-callout-3 { display: none; }
   .featured-angles { right: -2rem; }
@@ -1593,6 +1598,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
     flex-direction: column;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
+    margin: 0;
     background: rgba(255,255,255,0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
